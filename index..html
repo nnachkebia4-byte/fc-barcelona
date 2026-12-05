@@ -1,0 +1,83 @@
+index.html<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ბარსელონა – Més que un club</title>
+<style>
+:root{--blue:#004D98;--garnet:#A50044;--gold:#EDBB00;--ink:#14213D;--paper:#F7F8FB}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Noto Sans Georgian",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.hero{min-height:88vh;display:grid;align-items:end;padding:clamp(1.5rem,5vw,4rem);color:#fff;
+  background:repeating-linear-gradient(90deg,var(--blue) 0 12.5%,var(--garnet) 12.5% 25%)}
+.hero div{background:rgba(10,20,50,.82);padding:clamp(1.2rem,3vw,2.5rem);max-width:640px}
+.hero h1{font-size:clamp(2.4rem,8vw,5rem);line-height:1.05;font-weight:800}
+.hero p{margin-top:.8rem;font-size:1.15rem;max-width:46ch}
+.hero a{display:inline-block;margin-top:1.4rem;padding:.7rem 1.4rem;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none}
+.hero a:hover{background:#fff}
+
+main{max-width:880px;margin:0 auto;padding:4rem 1.25rem}
+h2{font-size:1.8rem;margin-bottom:1.5rem;color:var(--blue)}
+section+section{margin-top:4.5rem}
+
+.timeline{list-style:none;border-left:4px solid var(--garnet);padding-left:1.5rem}
+.timeline li{margin-bottom:1.4rem}
+.timeline b{display:block;font-size:1.3rem;color:var(--garnet)}
+
+.legends{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:2px solid var(--blue)}
+.legends button{font:inherit;text-align:left;padding:1rem 1.2rem;background:none;border:0;border-right:1px solid var(--blue);cursor:pointer;color:var(--ink)}
+.legends button:hover{background:#e6edf7}
+.legends button[aria-pressed=true]{background:var(--blue);color:#fff}
+#bio{margin-top:1rem;padding:1.2rem;border-left:6px solid var(--gold);background:#fff;min-height:5.5rem}
+
+footer{background:var(--ink);color:#c9d1e3;text-align:center;padding:2rem 1rem;font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <h1>Més que<br>un club</h1>
+    <p>ბარსელონას ფანების პატარა საიტი: ისტორია, ლეგენდები და კლუბის სული.</p>
+    <a href="#history">ისტორიის ნახვა</a>
+  </div>
+</header>
+
+<main>
+  <section id="history">
+    <h2>ისტორია</h2>
+    <ol class="timeline">
+      <li><b>1899</b>კლუბი დააარსა ჯოან გამპერმა ბარსელონაში.</li>
+      <li><b>1957</b>გაიხსნა კამპ ნოუ, კლუბის სახლი მრავალი წლის განმავლობაში.</li>
+      <li><b>1979</b>დაიწყო ლა მასიას ისტორია, ახალგაზრდა მოთამაშეების აკადემია.</li>
+      <li><b>1992</b>ბარსელონამ პირველად მოიგო ევროპის ჩემპიონთა თასი უემბლიზე.</li>
+      <li><b>2009</b>ერთ წელიწადში ექვსივე შესაძლო ტროფეის მოგება.</li>
+    </ol>
+  </section>
+
+  <section id="legends">
+    <h2>ლეგენდები</h2>
+    <div class="legends" role="group" aria-label="ლეგენდები">
+      <button aria-pressed="false" data-t="იოჰან კროიფი: მოთამაშე და მწვრთნელი. მისმა იდეებმა კლუბის თამაშის სტილი განსაზღვრა.">კროიფი</button>
+      <button aria-pressed="false" data-t="რონალდინიო: ბრაზილიელი ვარსკვლავი, რომელიც საკუთარი ტექნიკით და ღიმილით გამოირჩეოდა.">რონალდინიო</button>
+      <button aria-pressed="false" data-t="ჩავი და ინიესტა: ლა მასიას აღზრდილები, რომლებიც შუა ველზე გუნდის რიტმს განსაზღვრავდნენ.">ჩავი და ინიესტა</button>
+      <button aria-pressed="false" data-t="ლიონელ მესი: კლუბის გამორჩეული ფიგურა, რომელმაც ბარსელონაში ბავშვობიდან იწყო გზა.">მესი</button>
+    </div>
+    <p id="bio" aria-live="polite">აირჩიე სახელი და წაიკითხე მოკლე ინფორმაცია.</p>
+  </section>
+</main>
+
+<footer>არაოფიციალური ფანების საიტი. ბარსელონას სახელი და სიმბოლოები მათ მფლობელებს ეკუთვნის.</footer>
+
+<script>
+const bio=document.getElementById('bio'),btns=document.querySelectorAll('.legends button');
+btns.forEach(b=>b.addEventListener('click',()=>{
+  btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  bio.textContent=b.dataset.t;
+}));
+</script>
+</body>
+</html>
